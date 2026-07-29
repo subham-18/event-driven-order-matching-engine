@@ -11,9 +11,9 @@ class Settings(BaseSettings):
     DB_PASSWORD: str
     DB_NAME: str
 
-    JWT_SECRET: str
+    # JWT_SECRET: str
 
-    RABBITMQ_HOST: str
-    RABBITMQ_PORT: int
+    # RABBITMQ_HOST: str
+    # RABBITMQ_PORT: int
 
 settings = Settings()

@@ -1,19 +1,35 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
+
 from app.core.config import settings
 
-DATABASE_URL = f"postgresql://{settings.DB_USER}:{settings.DB_PASSWORD}@{settings.DB_HOST}:{settings.DB_PORT}/{settings.DB_NAME}"
+DATABASE_URL = (
+    f"postgresql://{settings.DB_USER}:"
+    f"{settings.DB_PASSWORD}@"
+    f"{settings.DB_HOST}:"
+    f"{settings.DB_PORT}/"
+    f"{settings.DB_NAME}"
+)
+
+print(DATABASE_URL)
+
 
 engine = create_engine(DATABASE_URL)
 
-sessionLocal = sessionmaker(bind=engine, autoflush=False)
 
-class base(DeclarativeBase):
-    
+SessionLocal = sessionmaker(
+    bind=engine,
+    autoflush=False,
+)
 
-    def get_db():
-        db = sessionLocal()
-        try:
-            yield db
-        finally:
-            db.close()
+
+class Base(DeclarativeBase):
+    pass
+
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
